@@ -1,137 +1,36 @@
-# STM32 Communication Protocols
+﻿# STM32 Communication Protocols
 
-Implementation and simulation of **UART, SPI and I²C communication protocols** using STM32 microcontrollers, STM32CubeIDE and Proteus Design Suite.
+Practical UART, SPI and I2C exercises using STM32CubeIDE and Proteus, with a Smart Plant Monitor application theme.
 
-## Project Overview
+## Current results
 
-This project demonstrates three commonly used serial communication protocols through practical embedded-system implementations.
+| Protocol | Simulation | Physical F446RE | Status |
+|---|---|---|---|
+| UART | STM32F401RE Proteus model; USART1 PA9/PA10 | NUCLEO-F446RE UART test using USART2 PA2/PA3 | Demonstrated |
+| SPI | STM32F401RE + 25LC256 EEPROM substitute | W25Q32 not connected; no external memory hardware available | Partial; read-back verification failed in Proteus |
+| I2C | STM32F401RE + PCF8574A + 16Ã—2 LCD | No physical LCD/expander available | Proteus display demonstrated |
 
-The project uses a common industrial monitoring theme, **Smart Plant Monitor**, to demonstrate communication between an STM32 microcontroller and external interfaces.
+## Important implementation distinctions
 
-### Objectives
+- The Proteus MCU model is STM32F401RE; the physical development board is STM32F446RE NUCLEO. They are distinct targets.
+- The displayed temperature of 42.8 Â°C is a fixed demonstration value, not a sensor measurement.
+- 25LC256 is an SPI EEPROM substitute, not a W25Q32 NOR Flash equivalent. Its Proteus read-back comparison did not pass.
+- No physical external Flash or LCD testing is claimed because those components were not available.
 
-- Implement UART communication with a PC-based virtual terminal.
-- Implement SPI communication with external Flash memory.
-- Implement I²C communication with a character LCD.
-- Develop and test firmware using STM32CubeIDE.
-- Simulate circuits and verify communication behaviour using Proteus.
+## Repository layout
 
-## Hardware and Software
+- `UART/` â€” UART projects, firmware, evidence and documentation.
+- `SPI/` â€” SPI Proteus/cube projects, firmware and diagnostic documentation.
+- `I2C/` â€” I2C LCD simulation and documentation.
+- `Documentation/` â€” overall protocol comparison and final status.
+- `Media/` â€” demonstration videos, when recorded.
 
-### Hardware
-- STM32F446RE NUCLEO development board (physical implementation)
-- STM32F401RE MCU model (Proteus simulation)
-- LEDs and current-limiting resistors
-- Additional peripherals for SPI and I²C activities
-
-### Software
+## Software
 - STM32CubeIDE
-- Proteus Design Suite
-- Git and GitHub
-- Serial terminal software
+- Proteus Design Suite 9
+- Git / GitHub
 
-## Project Activities
+## Student
+- Name: Sri
 
-| Protocol | Application | Status |
-|---|---|---|
-| UART | PC-based Smart Plant Monitoring | Completed |
-| SPI | External Flash Process Data Logger | Pending |
-| I²C | Real-Time Monitoring Display | Pending |
-
-## 1. UART — Smart Plant Monitoring
-
-### Description
-
-The STM32 communicates with a PC terminal using USART1. It transmits machine information and accepts commands from the terminal.
-
-### Configuration
-
-| Parameter | Configuration |
-|---|---|
-| Protocol | UART |
-| Peripheral | USART1 |
-| TX | PA9 |
-| RX | PA10 |
-| Baud rate | 115200 |
-| Data bits | 8 |
-| Parity | None |
-| Stop bits | 1 |
-| LED indicator | PA5 |
-
-### Features
-
-- Periodic machine telemetry transmission
-- Machine counter
-- RPM indication
-- Temperature display
-- START, STOP and RESET commands
-- LED activity indication on PA5
-
-**Note:** The displayed temperature of 42.8 °C is currently a simulated firmware value.
-
-### Proteus and Physical Implementation
-
-- Proteus simulation uses the STM32F401RE model.
-- Physical validation uses the STM32F446RE NUCLEO board.
-
-These are separate implementation environments and are documented accordingly.
-
-### Evidence
-
-See the `UART/` directory for:
-- Proteus schematic
-- STM32CubeIDE source project
-- Firmware binary
-- Simulation screenshots
-- Observation records
-- Demonstration video
-
-## 2. SPI — External Flash Data Logger
-
-**Status:** Pending implementation.
-
-Planned functionality:
-- Periodically acquire process data.
-- Store records in external SPI Flash memory.
-- Read records back.
-- Verify stored data.
-
-## 3. I²C — Real-Time Monitoring Display
-
-**Status:** Pending implementation.
-
-Planned functionality:
-- Interface a 16×2 LCD using I²C.
-- Display temperature, RPM and machine status.
-- Periodically refresh the display.
-
-## Repository Structure
-
-```text
-UART/                 UART implementation and evidence
-SPI/                  SPI implementation and evidence
-I2C/                  I2C implementation and evidence
-Documentation/        Reports and technical documentation
-Media/                Demonstration videos
-```
-
-## How to Use
-
-1. Clone or download this repository.
-2. Open the relevant STM32CubeIDE project.
-3. Build the firmware.
-4. Open the corresponding Proteus project.
-5. Load the generated firmware binary into the simulated MCU.
-6. Run the simulation and follow the activity-specific instructions.
-
-## Authors
-
-- Name: SRICHARAN
-
-## Acknowledgements
-
-Developed as part of an academic STM32 communication protocols assignment.
-
-## License
-
-MIT License, subject to institutional submission requirements.
+See each activity's documentation folder for pin maps, configuration and validation status.
