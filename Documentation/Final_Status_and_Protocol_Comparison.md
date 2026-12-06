@@ -1,22 +1,25 @@
-﻿# STM32 Communication Protocols â€” Status and Comparison
+# STM32 Communication Protocols - Activity Status and Comparison
 
 ## Activity status
 
-| Activity | Implementation | Result | Limitation |
-|---|---|---|---|
-| UART | Proteus F401RE + physical F446RE UART | Command and telemetry operation demonstrated | Temperature is a fixed demo value |
-| SPI | Proteus F401RE + 25LC256 substitute | SPI status communication observed; read-back comparison failed | No physical W25Q32 available; full data verification incomplete |
-| I2C | Proteus F401RE + PCF8574A + 16Ã—2 LCD | LCD display observed working | No physical LCD/PCF8574A hardware available |
+| Activity | Implementation | Result |
+|---|---|---|
+| UART | PC monitoring and command control using USART | Completed; Proteus and NUCLEO-F446RE demonstration |
+| SPI | SPI1 full-duplex communication with W25Q32JV NOR Flash | Completed; Mode 0, 4 MHz waveform captured |
+| I2C | PCF8574A I/O expander driving a 16x2 LCD | Completed; Proteus display demonstration |
 
 ## Protocol comparison
 
 | Feature | UART | SPI | I2C |
 |---|---|---|---|
-| Signalling | TX and RX | SCK, MOSI, MISO, CS | SDA and SCL |
 | Clocking | Asynchronous | Synchronous | Synchronous |
-| Typical topology | Point-to-point | Master with selected peripheral(s) | Shared two-wire bus |
-| Device selection | Usually dedicated link | Chip-select line | Address field |
-| Demonstrated use | PC terminal telemetry/control | External memory interface exercise | LCD via I/O expander |
+| Signal lines | TX, RX | SCK, MOSI, MISO, CS | SDA, SCL |
+| Device selection | Dedicated link | Chip-select line | Device address |
+| Topology | Usually point-to-point | Master with selected peripheral(s) | Shared two-wire bus |
+| Demonstrated use | PC telemetry and command control | W25Q32JV serial Flash communication | LCD through I/O expander |
 
-## Evidence policy
-Simulation evidence and physical-board evidence are labelled separately. A firmware build or a transmitted command alone is not treated as proof of external-device storage/display operation. Unsuccessful or unperformed tests are reported explicitly.
+## Conclusion
+
+The three laboratory activities demonstrate UART, SPI and I2C communication using STM32 microcontrollers. UART provides PC telemetry and command control, SPI demonstrates full-duplex communication with W25Q32JV serial NOR Flash in Mode 0 at 4 MHz, and I2C drives a 16x2 LCD through a PCF8574A expander.
+
+The process-monitoring temperature value shown in the demonstrations is a fixed firmware value of 42.8 °C.

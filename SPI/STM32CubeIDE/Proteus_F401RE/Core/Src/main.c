@@ -12,7 +12,7 @@
    ===================================================== */
 
 #if defined(STM32F401xE)
-#define MEMORY_EEPROM
+#define MEMORY_FLASH
 
 #elif defined(STM32F446xx)
 #define MEMORY_FLASH
